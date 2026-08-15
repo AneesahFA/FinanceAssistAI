@@ -1,0 +1,72 @@
+<div class="quiz-page">
+  <div class="page-header">
+    <h1>🎯 Practice Quiz</h1>
+    <p>Test your accounting knowledge with 15 multiple-choice questions. Get instant feedback on every answer.</p>
+  </div>
+
+  <!-- Finished Screen -->
+  <div class="finished-card" *ngIf="finished">
+    <div class="result-circle" [class.high]="percentage >= 75" [class.mid]="percentage >= 50 && percentage < 75" [class.low]="percentage < 50">
+      <span class="result-pct">{{ percentage }}%</span>
+      <span class="result-fraction">{{ score }}/{{ questions.length }}</span>
+    </div>
+    <h2>{{ grade }}</h2>
+    <p>You scored <strong>{{ score }}</strong> out of <strong>{{ questions.length }}</strong> questions.</p>
+    <div class="score-bar-wrap">
+      <div class="score-bar-fill" [style.width.%]="percentage" [class.high]="percentage >= 75"></div>
+    </div>
+    <div class="finish-actions">
+      <button class="btn btn-primary" (click)="restart()">Retake Quiz</button>
+      <a routerLink="/learn" class="btn btn-outline">Review Lessons</a>
+    </div>
+  </div>
+
+  <!-- Quiz Area -->
+  <div class="quiz-area" *ngIf="!finished && currentQuestion">
+    <div class="quiz-meta">
+      <span class="q-category">{{ currentQuestion.category }}</span>
+      <span class="q-counter">{{ currentIndex + 1 }} / {{ questions.length }}</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" [style.width.%]="progressPct"></div>
+    </div>
+
+    <div class="question-card">
+      <p class="question-text">{{ currentQuestion.question }}</p>
+
+      <div class="options-list">
+        <button
+          class="option-btn"
+          *ngFor="let opt of currentQuestion.options; let i = index"
+          [class]="getOptionClass(i)"
+          (click)="selectOption(i)"
+          [disabled]="submitted">
+          <span class="option-letter">{{ ['A', 'B', 'C', 'D'][i] }}</span>
+          <span class="option-text">{{ opt }}</span>
+          <span class="option-check" *ngIf="submitted && i === currentQuestion.correctIndex">✓</span>
+          <span class="option-x" *ngIf="submitted && i === selectedOption && i !== currentQuestion.correctIndex">✗</span>
+        </button>
+      </div>
+
+      <div class="submit-area" *ngIf="!submitted">
+        <button
+          class="btn btn-primary"
+          (click)="submitAnswer()"
+          [disabled]="selectedOption === null">
+          Submit Answer
+        </button>
+      </div>
+
+      <div class="explanation-box" *ngIf="submitted">
+        <div class="exp-header" [class.correct]="selectedOption === currentQuestion.correctIndex">
+          <span>{{ selectedOption === currentQuestion.correctIndex ? '✅ Correct!' : '❌ Incorrect' }}</span>
+        </div>
+        <p>{{ currentQuestion.explanation }}</p>
+        <button class="btn btn-next" (click)="next()">
+          {{ currentIndex < questions.length - 1 ? 'Next Question →' : 'See Results' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

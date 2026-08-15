@@ -1,0 +1,23 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <a routerLink="/" class="navbar-brand" (click)="closeMenu()">
+      <span class="brand-icon">📊</span>
+      <span class="brand-name">FinanceAssist <strong>AI</strong></span>
+    </a>
+
+    <button class="hamburger" (click)="toggleMenu()" [class.open]="menuOpen" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="navbar-links" [class.open]="menuOpen">
+      <a routerLink="/dashboard" routerLinkActive="active" (click)="closeMenu()">Dashboard</a>
+      <a routerLink="/learn" routerLinkActive="active" (click)="closeMenu()">Learn</a>
+      <a routerLink="/practice" routerLinkActive="active" (click)="closeMenu()">Practice</a>
+      <a routerLink="/quiz" routerLinkActive="active" (click)="closeMenu()">Quiz</a>
+      <a routerLink="/analyzer" routerLinkActive="active" (click)="closeMenu()">Analyzer</a>
+      <a routerLink="/glossary" routerLinkActive="active" (click)="closeMenu()">Glossary</a>
+      <a routerLink="/progress" routerLinkActive="active" (click)="closeMenu()">Progress</a>
+      <a routerLink="/ai-assistant" routerLinkActive="active" class="ai-nav-link" (click)="closeMenu()">🤖 AI Assistant</a>
+    </div>
+  </div>
+</nav>

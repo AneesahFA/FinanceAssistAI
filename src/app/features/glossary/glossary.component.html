@@ -1,0 +1,54 @@
+<div class="glossary-page">
+  <div class="page-header">
+    <h1>📖 Accounting Glossary</h1>
+    <p>Search and browse {{ allTerms.length }} accounting terms with clear, practical definitions.</p>
+  </div>
+
+  <!-- Search + Filter -->
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input
+      type="text"
+      placeholder="Search terms, definitions…"
+      [(ngModel)]="searchQuery"
+      (ngModelChange)="onSearchChange()"
+      aria-label="Search glossary" />
+    <button class="clear-btn" *ngIf="searchQuery" (click)="clearSearch()">✕</button>
+  </div>
+
+  <div class="category-filter">
+    <button
+      *ngFor="let cat of categories"
+      class="filter-btn"
+      [class.active]="selectedCategory === cat"
+      (click)="selectCategory(cat)">
+      {{ cat }}
+    </button>
+  </div>
+
+  <div class="results-count">
+    <span>{{ filteredTerms.length }} {{ filteredTerms.length === 1 ? 'term' : 'terms' }} found</span>
+  </div>
+
+  <div class="terms-list" *ngIf="filteredTerms.length > 0; else noResults">
+    <div class="term-card" *ngFor="let term of filteredTerms">
+      <div class="term-header">
+        <h3 class="term-name">{{ term.term }}</h3>
+        <span class="term-category">{{ term.category }}</span>
+      </div>
+      <p class="term-definition">{{ term.definition }}</p>
+      <div class="related-terms" *ngIf="term.relatedTerms && term.relatedTerms.length > 0">
+        <span class="related-label">Related:</span>
+        <span class="related-tag" *ngFor="let rel of term.relatedTerms">{{ rel }}</span>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noResults>
+    <div class="no-results">
+      <span>🔎</span>
+      <p>No terms found for "{{ searchQuery }}". Try a different search term.</p>
+      <button class="btn-clear-all" (click)="clearSearch()">Clear Search</button>
+    </div>
+  </ng-template>
+</div>

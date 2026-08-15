@@ -1,0 +1,119 @@
+.glossary-page { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+.page-header {
+  margin-bottom: 1.5rem;
+  h1 { font-size: 1.8rem; color: #1a3a5c; margin: 0 0 0.4rem; }
+  p { color: #555; margin: 0; }
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1.5px solid #d0dce8;
+  border-radius: 10px;
+  padding: 0 0.75rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s;
+  &:focus-within { border-color: #4fc3f7; }
+
+  .search-icon { font-size: 1rem; color: #aaa; }
+  input {
+    flex: 1;
+    padding: 0.7rem 0.6rem;
+    border: none;
+    outline: none;
+    font-size: 0.95rem;
+    color: #333;
+    background: transparent;
+  }
+  .clear-btn {
+    background: none;
+    border: none;
+    color: #aaa;
+    cursor: pointer;
+    font-size: 0.85rem;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    &:hover { color: #555; background: #f0f4f8; }
+  }
+}
+
+.category-filter {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.filter-btn {
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  border: 1.5px solid #d0dce8;
+  background: #fff;
+  color: #555;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  &:hover { border-color: #4fc3f7; }
+  &.active { background: #1a3a5c; border-color: #1a3a5c; color: #fff; }
+}
+
+.results-count { font-size: 0.8rem; color: #999; margin-bottom: 1rem; }
+
+.terms-list { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.term-card {
+  background: #fff;
+  border: 1px solid #e0e8f0;
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  transition: box-shadow 0.2s;
+  &:hover { box-shadow: 0 3px 10px rgba(0,0,0,0.07); }
+}
+
+.term-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; gap: 1rem; }
+.term-name { font-size: 1.05rem; font-weight: 700; color: #1a3a5c; margin: 0; }
+.term-category {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #0288d1;
+  background: #e3f2fd;
+  padding: 0.15rem 0.55rem;
+  border-radius: 10px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.term-definition { font-size: 0.9rem; color: #444; line-height: 1.65; margin: 0 0 0.75rem; }
+
+.related-terms { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+.related-label { font-size: 0.75rem; color: #888; font-weight: 600; }
+.related-tag {
+  font-size: 0.75rem;
+  color: #555;
+  background: #f0f4f8;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+}
+
+.no-results {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #666;
+  span { font-size: 2rem; display: block; margin-bottom: 0.75rem; }
+  p { margin: 0 0 1.25rem; }
+}
+.btn-clear-all {
+  background: #1a3a5c;
+  color: #fff;
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover { background: #0d2137; }
+}
+
+@media (max-width: 480px) {
+  .glossary-page { padding: 1.25rem 1rem; }
+}

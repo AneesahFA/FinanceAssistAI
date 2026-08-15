@@ -1,0 +1,102 @@
+<div class="dashboard">
+  <!-- Hero Welcome -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Welcome to <span class="brand-highlight">FinanceAssist AI</span></h1>
+      <p class="hero-sub">
+        Your interactive accounting learning companion. Master general ledger concepts, journal entries,
+        AP/AR, and more — with instant feedback at every step.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/learn" class="btn btn-primary">Start Learning →</a>
+        <a routerLink="/practice" class="btn btn-outline">Try Journal Practice</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-card">
+        <span class="stat-num">8</span>
+        <span class="stat-label">Lessons</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">15</span>
+        <span class="stat-label">Quiz Questions</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">10</span>
+        <span class="stat-label">Practice Scenarios</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">27</span>
+        <span class="stat-label">Glossary Terms</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Progress -->
+  <section class="section">
+    <h2 class="section-title">Your Learning Progress</h2>
+    <div class="progress-card">
+      <div class="progress-header">
+        <div class="progress-info">
+          <span class="progress-label">Lessons Completed</span>
+          <span class="progress-fraction">{{ completedCount }} / {{ totalLessons }}</span>
+        </div>
+        <span class="progress-pct">{{ progressPercent }}%</span>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" [style.width.%]="progressPercent"></div>
+      </div>
+      <div class="progress-sub-stats">
+        <div class="sub-stat">
+          <span class="sub-stat-icon">🎯</span>
+          <span>Best Quiz Score: <strong>{{ latestQuizScore || 'Not taken yet' }}</strong></span>
+        </div>
+        <div class="sub-stat">
+          <span class="sub-stat-icon">✍️</span>
+          <span>Practice Attempts: <strong>{{ progress?.practiceAttempts?.length ?? 0 }}</strong></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Navigation -->
+  <section class="section">
+    <h2 class="section-title">Quick Navigation</h2>
+    <div class="quick-links-grid">
+      <a *ngFor="let link of quickLinks" [routerLink]="link.route" class="quick-link-card">
+        <span class="ql-icon">{{ link.icon }}</span>
+        <div class="ql-info">
+          <span class="ql-label">{{ link.label }}</span>
+          <span class="ql-desc">{{ link.description }}</span>
+        </div>
+        <span class="ql-arrow">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Recent Activity -->
+  <section class="section" *ngIf="recentActivity.length > 0">
+    <h2 class="section-title">Recent Activity</h2>
+    <div class="activity-list">
+      <div class="activity-item" *ngFor="let item of recentActivity">
+        <span class="activity-icon">{{ getActivityIcon(item.type) }}</span>
+        <div class="activity-info">
+          <span class="activity-title">{{ item.title }}</span>
+          <span class="activity-date">{{ formatDate(item.date) }}</span>
+        </div>
+        <span class="activity-result" *ngIf="item.result" [class.correct]="item.result === 'Correct'" [class.incorrect]="item.result === 'Incorrect'">
+          {{ item.result }}
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" *ngIf="recentActivity.length === 0">
+    <div class="empty-state">
+      <span class="empty-icon">🚀</span>
+      <h3>Ready to begin?</h3>
+      <p>Complete your first lesson to start tracking your progress.</p>
+      <a routerLink="/learn" class="btn btn-primary">Browse Lessons</a>
+    </div>
+  </section>
+</div>

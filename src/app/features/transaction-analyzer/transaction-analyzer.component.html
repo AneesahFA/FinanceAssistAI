@@ -1,0 +1,102 @@
+<div class="analyzer-page">
+  <div class="page-header">
+    <div class="header-text">
+      <h1>🔍 Transaction Analyzer</h1>
+      <p>Review accounting transactions to identify whether entries are balanced and detect potential errors.</p>
+    </div>
+    <button class="btn btn-download" (click)="downloadCSV()">⬇️ Download Sample CSV</button>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ <strong>Educational Use Only.</strong> This tool demonstrates accounting concepts and is not professional financial advice.
+  </div>
+
+  <div class="groups-grid">
+    <div
+      class="group-card"
+      *ngFor="let analysis of analyses"
+      [class.expanded]="selectedGroupId === analysis.group.groupId"
+      [class.has-error]="analysis.hasErrors"
+      [class.balanced]="analysis.isBalanced && !analysis.hasErrors">
+
+      <div class="group-header" (click)="selectGroup(analysis.group.groupId)">
+        <div class="group-left">
+          <span class="group-id">{{ analysis.group.groupId }}</span>
+          <span class="group-desc">{{ analysis.group.description }}</span>
+        </div>
+        <div class="group-right">
+          <span class="status-badge" [class.balanced]="analysis.isBalanced" [class.unbalanced]="!analysis.isBalanced">
+            {{ analysis.isBalanced ? '✓ Balanced' : '✗ Unbalanced' }}
+          </span>
+          <span class="error-badge" *ngIf="analysis.hasErrors">⚠️ Error</span>
+          <span class="expand-icon">{{ selectedGroupId === analysis.group.groupId ? '▲' : '▼' }}</span>
+        </div>
+      </div>
+
+      <!-- Expanded Detail -->
+      <div class="group-detail" *ngIf="selectedGroupId === analysis.group.groupId">
+        <div class="summary-row">
+          <div class="summary-item">
+            <span class="sum-label">Total Debits</span>
+            <span class="sum-val debit">{{ analysis.totalDebit | currency }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="sum-label">Total Credits</span>
+            <span class="sum-val credit">{{ analysis.totalCredit | currency }}</span>
+          </div>
+          <div class="summary-item">
+            <span class="sum-label">Difference</span>
+            <span class="sum-val" [class.diff-zero]="analysis.isBalanced" [class.diff-nonzero]="!analysis.isBalanced">
+              {{ (analysis.totalDebit - analysis.totalCredit) | currency }}
+            </span>
+          </div>
+        </div>
+
+        <div class="transactions-table-wrap">
+          <table class="transactions-table">
+            <thead>
+              <tr>
+                <th>Txn ID</th>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Acct #</th>
+                <th>Account Name</th>
+                <th class="amount-col">Debit</th>
+                <th class="amount-col">Credit</th>
+                <th>Dept</th>
+                <th>Ref</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tx of analysis.group.transactions" [class.error-row]="tx.hasError">
+                <td class="txn-id">{{ tx.transactionId }}</td>
+                <td>{{ tx.date }}</td>
+                <td class="desc-col">{{ tx.description }}</td>
+                <td>{{ tx.accountNumber }}</td>
+                <td>{{ tx.accountName }}</td>
+                <td class="amount-col debit-val">{{ tx.debit ? (tx.debit | currency) : '—' }}</td>
+                <td class="amount-col credit-val">{{ tx.credit ? (tx.credit | currency) : '—' }}</td>
+                <td>{{ tx.department }}</td>
+                <td>{{ tx.reference }}</td>
+                <td>
+                  <span class="row-status" *ngIf="tx.hasError" title="{{ tx.errorDescription }}">⚠️ Error</span>
+                  <span class="row-ok" *ngIf="!tx.hasError">✓</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Error Details -->
+        <div class="error-details" *ngIf="analysis.errorLines.length > 0">
+          <h4>⚠️ Error Details</h4>
+          <div class="error-item" *ngFor="let err of analysis.errorLines">
+            <span class="err-txn">{{ err.transactionId }}</span>
+            <span class="err-desc">{{ err.errorDescription }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="learn-page">
+  <div class="page-header">
+    <h1>📚 Learn Accounting</h1>
+    <p>Master core accounting concepts with clear definitions, real business examples, and sample journal entries.</p>
+  </div>
+
+  <div class="category-filter">
+    <button
+      *ngFor="let cat of categories"
+      class="filter-btn"
+      [class.active]="selectedCategory === cat"
+      (click)="selectCategory(cat)">
+      {{ cat }}
+    </button>
+  </div>
+
+  <div class="lessons-grid">
+    <a
+      *ngFor="let lesson of filteredLessons"
+      [routerLink]="['/learn', lesson.id]"
+      class="lesson-card"
+      [class.completed]="isCompleted(lesson.id)">
+      <div class="lesson-card-top">
+        <span class="lesson-category">{{ lesson.category }}</span>
+        <span class="lesson-complete-badge" *ngIf="isCompleted(lesson.id)">✓ Done</span>
+      </div>
+      <h3 class="lesson-title">{{ lesson.title }}</h3>
+      <p class="lesson-preview">{{ lesson.definition | slice:0:110 }}…</p>
+      <div class="lesson-footer">
+        <span class="lesson-key-points">{{ lesson.keyPoints.length }} key points</span>
+        <span class="lesson-link">Read →</span>
+      </div>
+    </a>
+  </div>
+</div>

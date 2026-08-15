@@ -1,0 +1,143 @@
+.analyzer-page { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem; }
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.header-text {
+  h1 { font-size: 1.8rem; color: #1a3a5c; margin: 0 0 0.4rem; }
+  p { color: #555; margin: 0; }
+}
+
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.2rem;
+  background: #1a3a5c;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  &:hover { background: #0d2137; }
+}
+
+.disclaimer {
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: #5d4037;
+  margin-bottom: 1.5rem;
+  strong { color: #e65100; }
+}
+
+.groups-grid { display: flex; flex-direction: column; gap: 1rem; }
+
+.group-card {
+  background: #fff;
+  border: 1.5px solid #e0e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+  &:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  &.has-error { border-color: #ffcdd2; }
+  &.balanced { border-left: 4px solid #43a047; }
+  &.expanded { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  gap: 1rem;
+  &:hover { background: #f8fbff; }
+}
+.group-left { display: flex; flex-direction: column; gap: 0.2rem; }
+.group-id { font-size: 0.75rem; font-weight: 700; color: #999; letter-spacing: 0.05em; }
+.group-desc { font-size: 0.95rem; font-weight: 600; color: #1a3a5c; }
+.group-right { display: flex; align-items: center; gap: 0.5rem; }
+
+.status-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  background: #fce4ec;
+  color: #c62828;
+  &.balanced { background: #e8f5e9; color: #2e7d32; }
+}
+.error-badge { font-size: 0.8rem; font-weight: 700; background: #fff8e1; color: #f57f17; padding: 0.2rem 0.5rem; border-radius: 20px; }
+.expand-icon { color: #aaa; font-size: 0.8rem; }
+
+.group-detail { border-top: 1px solid #f0f4f8; padding: 1.25rem; background: #fafbfd; }
+
+.summary-row { display: flex; gap: 1.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.summary-item { display: flex; flex-direction: column; gap: 0.2rem; }
+.sum-label { font-size: 0.75rem; font-weight: 600; color: #999; text-transform: uppercase; }
+.sum-val { font-size: 1.05rem; font-weight: 700; color: #1a3a5c; }
+.sum-val.debit { color: #1565c0; }
+.sum-val.credit { color: #2e7d32; }
+.sum-val.diff-zero { color: #43a047; }
+.sum-val.diff-nonzero { color: #e53935; }
+
+.transactions-table-wrap { overflow-x: auto; margin-bottom: 1.25rem; }
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+
+  th {
+    background: #1a3a5c;
+    color: #fff;
+    padding: 0.5rem 0.7rem;
+    text-align: left;
+    white-space: nowrap;
+    font-weight: 600;
+    &.amount-col { text-align: right; }
+  }
+
+  td {
+    padding: 0.5rem 0.7rem;
+    border-bottom: 1px solid #f0f4f8;
+    color: #333;
+    white-space: nowrap;
+    &.amount-col { text-align: right; }
+    &.desc-col { white-space: normal; min-width: 180px; }
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  &.error-row td { background: #fff8f8; }
+}
+.txn-id { font-weight: 600; color: #1565c0; }
+.debit-val { color: #1565c0; font-weight: 600; }
+.credit-val { color: #2e7d32; font-weight: 600; }
+.row-status { color: #e65100; font-size: 0.8rem; cursor: help; }
+.row-ok { color: #43a047; font-weight: 600; }
+
+.error-details {
+  background: #fff3e0;
+  border: 1px solid #ffcc80;
+  border-radius: 8px;
+  padding: 1rem;
+  h4 { margin: 0 0 0.75rem; color: #e65100; font-size: 0.9rem; }
+}
+.error-item { display: flex; gap: 0.75rem; margin-bottom: 0.5rem; font-size: 0.85rem; &:last-child { margin-bottom: 0; } }
+.err-txn { font-weight: 700; color: #1a3a5c; white-space: nowrap; }
+.err-desc { color: #444; line-height: 1.5; }
+
+@media (max-width: 480px) {
+  .analyzer-page { padding: 1.25rem 1rem; }
+  .page-header { flex-direction: column; }
+}

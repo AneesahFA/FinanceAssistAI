@@ -1,0 +1,114 @@
+<div class="practice-page">
+  <div class="page-header">
+    <h1>✍️ Journal Entry Practice</h1>
+    <p>Read each scenario and determine the correct debit account, credit account, and amount.</p>
+  </div>
+
+  <!-- Finished State -->
+  <div class="finished-card" *ngIf="finished">
+    <div class="finish-icon">🎉</div>
+    <h2>Session Complete!</h2>
+    <p>You answered <strong>{{ sessionCorrect }}</strong> out of <strong>{{ sessionTotal }}</strong> questions correctly.</p>
+    <div class="score-badge" [class.high]="sessionCorrect / sessionTotal >= 0.7" [class.low]="sessionCorrect / sessionTotal < 0.5">
+      {{ sessionTotal > 0 ? (sessionCorrect / sessionTotal * 100 | number:'1.0-0') : 0 }}%
+    </div>
+    <button class="btn btn-primary" (click)="restart()">Try Again (Shuffled)</button>
+  </div>
+
+  <!-- Practice Area -->
+  <div class="practice-area" *ngIf="!finished && currentQuestion">
+    <!-- Progress Bar -->
+    <div class="practice-progress">
+      <span class="progress-text">Question {{ currentIndex + 1 }} of {{ questions.length }}</span>
+      <div class="progress-track">
+        <div class="progress-fill" [style.width.%]="progressPct"></div>
+      </div>
+      <span class="session-score">Score: {{ sessionCorrect }}/{{ sessionTotal }}</span>
+    </div>
+
+    <!-- Scenario -->
+    <div class="scenario-card">
+      <div class="scenario-label">SCENARIO</div>
+      <p class="scenario-text">{{ currentQuestion.scenario }}</p>
+      <div class="hint" *ngIf="currentQuestion.hint">
+        <span class="hint-icon">💡</span>
+        <span>{{ currentQuestion.hint }}</span>
+      </div>
+    </div>
+
+    <!-- Form -->
+    <form class="entry-form" (ngSubmit)="submit()" *ngIf="!feedback">
+      <div class="form-error" *ngIf="formError" role="alert">⚠️ {{ formError }}</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="debit">Debit Account (DR)</label>
+          <select id="debit" [(ngModel)]="selectedDebit" name="debit">
+            <option value="">-- Select account --</option>
+            <option *ngFor="let opt of currentQuestion.debitOptions" [value]="opt">{{ opt }}</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="credit">Credit Account (CR)</label>
+          <select id="credit" [(ngModel)]="selectedCredit" name="credit">
+            <option value="">-- Select account --</option>
+            <option *ngFor="let opt of currentQuestion.creditOptions" [value]="opt">{{ opt }}</option>
+          </select>
+        </div>
+
+        <div class="form-group amount-group">
+          <label for="amount">Amount ($)</label>
+          <input
+            id="amount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            [(ngModel)]="amountInput"
+            name="amount"
+            placeholder="Enter amount" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Submit Answer</button>
+    </form>
+
+    <!-- Feedback -->
+    <div class="feedback-card" *ngIf="feedback" [class.correct]="feedback.correct" [class.incorrect]="!feedback.correct">
+      <div class="feedback-header">
+        <span class="feedback-icon">{{ feedback.correct ? '✅' : '❌' }}</span>
+        <span class="feedback-title">{{ feedback.correct ? 'Correct!' : 'Incorrect' }}</span>
+      </div>
+
+      <div class="correct-entry">
+        <h3>Correct Journal Entry</h3>
+        <table class="je-table">
+          <thead>
+            <tr><th>Account</th><th>DR</th><th>CR</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>{{ feedback.correctDebit }}</td>
+              <td class="dr">{{ feedback.correctAmount | currency }}</td>
+              <td></td>
+            </tr>
+            <tr>
+              <td class="indent">{{ feedback.correctCredit }}</td>
+              <td></td>
+              <td class="cr">{{ feedback.correctAmount | currency }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="explanation">
+        <h3>Explanation</h3>
+        <p>{{ feedback.explanation }}</p>
+      </div>
+
+      <button class="btn btn-next" (click)="next()">
+        {{ currentIndex < questions.length - 1 ? 'Next Question →' : 'Finish Session' }}
+      </button>
+    </div>
+  </div>
+</div>

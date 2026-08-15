@@ -1,0 +1,181 @@
+<div class="ai-page">
+  <!-- Sidebar -->
+  <aside class="ai-sidebar">
+    <div class="sidebar-header">
+      <h2>🤖 AI Assistant</h2>
+      <button class="btn-new-chat" (click)="clearConversation()" title="New conversation">
+        ＋ New Chat
+      </button>
+    </div>
+
+    <div class="sidebar-disclaimer">
+      <span class="disc-icon">⚠️</span>
+      <p>{{ DISCLAIMER }}</p>
+    </div>
+
+    <div class="sidebar-nav">
+      <p class="sidebar-nav-label">Jump to a module</p>
+      <a routerLink="/learn" class="sidebar-link">📚 Learn Accounting</a>
+      <a routerLink="/practice" class="sidebar-link">✍️ Journal Practice</a>
+      <a routerLink="/quiz" class="sidebar-link">🎯 Practice Quiz</a>
+      <a routerLink="/analyzer" class="sidebar-link">🔍 Transaction Analyzer</a>
+      <a routerLink="/glossary" class="sidebar-link">📖 Glossary</a>
+    </div>
+  </aside>
+
+  <!-- Main Chat Panel -->
+  <main class="ai-main">
+    <header class="chat-header">
+      <div class="chat-title">
+        <span class="ai-avatar">🤖</span>
+        <div>
+          <h1>AI Accounting Assistant</h1>
+          <span class="chat-subtitle">Powered by FinanceAssist AI Knowledge Base</span>
+        </div>
+      </div>
+      <button class="btn-clear" (click)="clearConversation()" title="Clear conversation">
+        🗑 Clear
+      </button>
+    </header>
+
+    <!-- Messages Area -->
+    <div class="messages-area">
+      <!-- Starter Prompts -->
+      <div class="starters" *ngIf="showStarters && messages.length <= 1">
+        <p class="starters-label">Try asking:</p>
+        <div class="starters-grid">
+          <button
+            class="starter-btn"
+            *ngFor="let prompt of starterPrompts"
+            (click)="useStarterPrompt(prompt)">
+            {{ prompt }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Message Bubbles -->
+      <div
+        class="message-row"
+        *ngFor="let msg of messages"
+        [class.user-row]="msg.role === 'user'"
+        [class.assistant-row]="msg.role === 'assistant'">
+
+        <!-- Avatar -->
+        <div class="msg-avatar" *ngIf="msg.role === 'assistant'">🤖</div>
+
+        <div class="msg-body">
+          <!-- Bubble -->
+          <div class="msg-bubble" [class.user-bubble]="msg.role === 'user'" [class.assistant-bubble]="msg.role === 'assistant'" [class.error-bubble]="msg.isError">
+            <p class="msg-text" [innerHTML]="formatContent(msg.content)"></p>
+
+            <!-- Confidence Indicator (assistant only, not welcome) -->
+            <div class="confidence-row" *ngIf="msg.role === 'assistant' && msg.confidence !== undefined">
+              <span class="conf-badge" [class]="confidenceClass(msg.confidence)">
+                {{ confidenceLabel(msg.confidence) }}
+              </span>
+            </div>
+          </div>
+
+          <!-- Timestamp -->
+          <span class="msg-time">{{ formatTime(msg.timestamp) }}</span>
+
+          <!-- Rich Actions (assistant only) -->
+          <div class="msg-actions" *ngIf="msg.role === 'assistant' && (msg.relatedLessons?.length || msg.relatedTerms?.length || msg.showPracticeButton || msg.showQuizButton)">
+
+            <!-- Related Lessons -->
+            <div class="action-group" *ngIf="msg.relatedLessons && msg.relatedLessons.length > 0">
+              <span class="action-label">📚 Related Lessons</span>
+              <div class="chip-row">
+                <button
+                  class="chip chip-lesson"
+                  *ngFor="let lesson of msg.relatedLessons"
+                  (click)="goToLesson(lesson.id)">
+                  {{ lesson.title }} →
+                </button>
+              </div>
+            </div>
+
+            <!-- Related Terms -->
+            <div class="action-group" *ngIf="msg.relatedTerms && msg.relatedTerms.length > 0">
+              <span class="action-label">📖 Glossary Terms</span>
+              <div class="chip-row">
+                <button
+                  class="chip chip-term"
+                  *ngFor="let term of msg.relatedTerms"
+                  (click)="goToGlossary()">
+                  {{ term }}
+                </button>
+              </div>
+            </div>
+
+            <!-- CTA Buttons -->
+            <div class="cta-row">
+              <button class="btn-cta btn-practice" *ngIf="msg.showPracticeButton" (click)="goToPractice()">
+                ✍️ Try a Practice Exercise
+              </button>
+              <button class="btn-cta btn-quiz" *ngIf="msg.showQuizButton" (click)="goToQuiz()">
+                🎯 Take a Quiz
+              </button>
+            </div>
+          </div>
+
+          <!-- Suggestions -->
+          <div class="suggestions" *ngIf="msg.role === 'assistant' && msg.suggestions && msg.suggestions.length > 0">
+            <span class="action-label">💬 Follow-up questions</span>
+            <div class="suggestion-chips">
+              <button
+                class="suggestion-chip"
+                *ngFor="let s of msg.suggestions"
+                (click)="useSuggestion(s)">
+                {{ s }}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="msg-avatar user-avatar" *ngIf="msg.role === 'user'">👤</div>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div class="message-row assistant-row" *ngIf="isTyping">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-body">
+          <div class="msg-bubble assistant-bubble typing-bubble">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div #messagesEnd></div>
+    </div>
+
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-error" *ngIf="inputError" role="alert">⚠️ {{ inputError }}</div>
+      <div class="input-row">
+        <textarea
+          #inputField
+          class="chat-input"
+          [(ngModel)]="inputText"
+          (keydown)="onKeyDown($event)"
+          placeholder="Ask an accounting question… (Enter to send, Shift+Enter for new line)"
+          rows="1"
+          maxlength="500"
+          aria-label="Chat input"></textarea>
+        <button
+          class="btn-send"
+          (click)="sendMessage()"
+          [disabled]="isTyping"
+          aria-label="Send message">
+          ➤
+        </button>
+      </div>
+      <div class="input-hint">
+        <span>{{ inputText.length }}/500</span>
+        <span>Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</span>
+      </div>
+    </div>
+  </main>
+</div>

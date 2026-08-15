@@ -1,0 +1,78 @@
+<div class="lesson-detail" *ngIf="lesson; else noLesson">
+  <div class="lesson-nav">
+    <button class="back-btn" (click)="goBack()">← Back to Lessons</button>
+    <span class="lesson-category-badge">{{ lesson.category }}</span>
+  </div>
+
+  <div class="lesson-content">
+    <header class="lesson-header">
+      <h1>{{ lesson.title }}</h1>
+      <span class="complete-check" *ngIf="isCompleted">✓ Completed</span>
+    </header>
+
+    <!-- Definition -->
+    <section class="content-section">
+      <h2>📖 Definition</h2>
+      <p class="definition-text">{{ lesson.definition }}</p>
+    </section>
+
+    <!-- Business Example -->
+    <section class="content-section">
+      <h2>🏢 Business Example</h2>
+      <div class="example-box">
+        <p>{{ lesson.businessExample }}</p>
+      </div>
+    </section>
+
+    <!-- Key Points -->
+    <section class="content-section">
+      <h2>🔑 Key Points</h2>
+      <ul class="key-points-list">
+        <li *ngFor="let point of lesson.keyPoints">{{ point }}</li>
+      </ul>
+    </section>
+
+    <!-- Journal Entry Example -->
+    <section class="content-section" *ngIf="lesson.journalEntry">
+      <h2>📝 Example Journal Entry</h2>
+      <p class="je-description">{{ lesson.journalEntry.description }}</p>
+      <div class="journal-table-wrapper">
+        <table class="journal-table">
+          <thead>
+            <tr>
+              <th>Account</th>
+              <th class="amount-col">Debit (DR)</th>
+              <th class="amount-col">Credit (CR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let entry of lesson.journalEntry.entries">
+              <td [class.credit-indent]="!entry.debit">{{ entry.account }}</td>
+              <td class="amount-col debit-amount">{{ entry.debit ? (entry.debit | currency:'USD':'symbol':'1.0-0') : '' }}</td>
+              <td class="amount-col credit-amount">{{ entry.credit ? (entry.credit | currency:'USD':'symbol':'1.0-0') : '' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Complete Button -->
+    <div class="lesson-complete-action">
+      <div class="already-complete" *ngIf="isCompleted">
+        <span class="complete-icon">✅</span>
+        <span>You have completed this lesson!</span>
+      </div>
+      <button class="btn btn-complete" (click)="markComplete()" *ngIf="!isCompleted">
+        Mark as Complete ✓
+      </button>
+      <a routerLink="/learn" class="btn btn-secondary">← Back to All Lessons</a>
+    </div>
+  </div>
+</div>
+
+<ng-template #noLesson>
+  <div class="error-state">
+    <p *ngIf="error">{{ error }}</p>
+    <a routerLink="/learn" class="btn btn-secondary">← Back to Lessons</a>
+  </div>
+</ng-template>
